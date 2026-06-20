@@ -2,7 +2,7 @@
 
 Aplicación web para gestionar una agenda de contactos. Permite crear, listar, editar y eliminar contactos, cada uno con su dirección y una lista de teléfonos.
 
-**Repositorio:** [github.com/CodingGab/prueba-agenda](https://github.com/CodingGab/prueba-agenda)
+**Repositorio:** [github.com/CodingGab/practica-agenda](https://github.com/CodingGab/practica-agenda)
 
 ## Tecnologías
 
@@ -67,8 +67,8 @@ practica/           # Configuración del proyecto Django
 ### 1. Clonar el repositorio
 
 ```bash
-git clone git@github.com:CodingGab/prueba-agenda.git
-cd prueba-agenda
+git clone git@github.com:CodingGab/practica-agenda.git
+cd practica-agenda
 ```
 
 ### 2. Crear y activar el entorno virtual

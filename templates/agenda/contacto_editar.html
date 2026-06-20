@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo_pagina %}Contacto{% endblock %}
+{% block titulo_seccion %}Editar{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <ul class="nav nav-tabs card-header-tabs" id="contactoTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link {% if active_tab == 'contacto' %}active{% endif %}"
+                               id="tab-contacto" data-toggle="tab" href="#panel-contacto"
+                               role="tab" aria-controls="panel-contacto">Contacto</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if active_tab == 'direccion' %}active{% endif %}"
+                               id="tab-direccion" data-toggle="tab" href="#panel-direccion"
+                               role="tab" aria-controls="panel-direccion">Dirección</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if active_tab == 'telefonos' %}active{% endif %}"
+                               id="tab-telefonos" data-toggle="tab" href="#panel-telefonos"
+                               role="tab" aria-controls="panel-telefonos">Teléfonos</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" id="form-editar-contacto" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="active_tab" id="id_active_tab" value="{{ active_tab }}">
+
+                    <div class="card-body">
+                        <div class="tab-content" id="contactoTabsContent">
+                            <div class="tab-pane fade {% if active_tab == 'contacto' %}show active{% endif %}"
+                                 id="panel-contacto" role="tabpanel">
+                                {% include "agenda/includes/campos_formulario.html" with form=contacto_form %}
+                            </div>
+
+                            <div class="tab-pane fade {% if active_tab == 'direccion' %}show active{% endif %}"
+                                 id="panel-direccion" role="tabpanel">
+                                {% include "agenda/includes/campos_formulario.html" with form=direccion_form %}
+                            </div>
+
+                            <div class="tab-pane fade {% if active_tab == 'telefonos' %}show active{% endif %}"
+                                 id="panel-telefonos" role="tabpanel">
+                                {{ telefono_formset.management_form }}
+
+                                <div class="d-flex justify-content-end mb-3">
+                                    <button type="button" class="btn btn-primary" id="btn-agregar-telefono">Agregar teléfono</button>
+                                </div>
+
+                                <div id="telefonos-container">
+                                    {% for telefono_form in telefono_formset %}
+                                        {% include "agenda/includes/fila_telefono.html" with telefono_form=telefono_form %}
+                                    {% endfor %}
+                                </div>
+
+                                <template id="template-telefono-vacio">
+                                    {% include "agenda/includes/fila_telefono.html" with telefono_form=telefono_formset.empty_form %}
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-end">
+                        <a href="{% url 'agenda:inicio' %}" class="btn btn-secondary mr-2">Regresar</a>
+                        <button type="submit" class="btn btn-primary">Actualizar contacto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/agenda.js' %}"></script>
+{% endblock %}

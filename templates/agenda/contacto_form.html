@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo_pagina %}Contacto{% endblock %}
+{% block titulo_seccion %}Nuevo{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    <div class="card-body">
+                        {% include "agenda/includes/campos_formulario.html" with form=form %}
+                    </div>
+                    <div class="card-footer d-flex justify-content-end">
+                        <a href="{% url 'agenda:inicio' %}" class="btn btn-secondary mr-2">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Crear contacto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
